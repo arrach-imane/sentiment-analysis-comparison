@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Analyse de Sentiment</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #fef6e4; /* fond beige doux */
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            margin-top: 50px;
+            font-size: 3em;
+            color: #ff6f61; /* corail joyeux */
+        }
+
+        form {
+            margin-top: 30px;
+        }
+
+        textarea {
+            width: 60%;
+            height: 120px;
+            padding: 12px;
+            font-size: 1.1em;
+            border-radius: 10px;
+            border: 2px solid #ffd166; /* jaune pastel */
+            background-color: #fff8f0;
+            resize: none;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            font-size: 1.2em;
+            color: #fff;
+            background-color: #06d6a0; /* vert pastel */
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #00c49a;
+            transform: scale(1.05);
+        }
+
+        .result {
+            margin-top: 30px;
+            font-size: 1.4em;
+            font-weight: bold;
+            padding: 15px 20px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        .positif {
+            background-color: #ffd6a5; /* orange doux */
+            color: #333;
+        }
+
+        .negatif {
+            background-color: #ef476f; /* rose pastel */
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <h1>Analyse de Sentiment</h1>
+
+    <form method="POST">
+        <textarea name="review" placeholder="Entrez votre texte ici...">{{ request.form.review or '' }}</textarea><br>
+        <button type="submit">Analyser</button>
+    </form>
+
+    {% if prediction %}
+        <div class="result {{ 'positif' if prediction == 'Positif' else 'negatif' }}">
+            Texte analysé : "{{ request.form.review }}"<br>
+            Sentiment : {{ prediction }}
+        </div>
+    {% endif %}
+</body>
+</html>

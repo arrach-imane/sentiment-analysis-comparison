@@ -1,0 +1,16 @@
+# Python
+*.pyc
+*.pyo
+__pycache__/
+
+# Environnement virtuel
+venv/
+
+# Fichiers lourds / données / modèles
+data/
+models/
+*.tar.gz
+*.keras
+
+# Logs
+*.log
